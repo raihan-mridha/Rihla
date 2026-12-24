@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e6cf9f" />
+  <title>Rihla — Walkable 2.5D Ancient City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Fondamento:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="worldCanvas" class="world-canvas" aria-label="Rihla 2.5D Walkable City"></canvas>
+
+    <!-- Sunlit Loading Veil -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-title">RIHLA</div>
+        <div class="loading-sub">Preparing the Ancient City...</div>
+        <div class="loading-bar-track">
+          <div id="loadingBarFill" class="loading-bar-fill"></div>
+        </div>
+        <div id="loadingPct" class="loading-pct">0%</div>
+      </div>
+    </div>
+
+    <!-- Top Sunlit Manuscript HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="district-badge">
+          <span class="district-badge__city">Madinat al-Rihla</span>
+          <span class="district-badge__sep">•</span>
+          <span id="districtLabel" class="district-badge__zone">Central Well Plaza</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button type="button" id="zoomOutBtn" class="hud-btn hud-btn--icon" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomInBtn" class="hud-btn hud-btn--icon" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" id="mapToggleBtn" class="hud-btn active" title="Toggle minimap">Map</button>
+        <button type="button" id="muteBtn" class="hud-btn" title="Toggle city sound & proximity audio">Sound: On</button>
+        <button type="button" id="fullscreenBtn" class="hud-btn hud-btn--icon" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- Bottom Controls + Live Parchment Minimap -->
+    <div class="hud-bottom">
+      <!-- 4-Way Touch/Click Walk Pad -->
+      <div class="dpad" aria-label="Movement controls">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk North">▲</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk West">◀</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk East">▶</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk South">▼</button>
+      </div>
+
+      <div class="controls-hint" id="controlsHint">
+        WASD / Arrows or Tap anywhere to walk as Shaykh Sulayman
+      </div>
+
+      <!-- Parchment City Minimap -->
+      <div id="minimapFrame" class="minimap-frame">
+        <canvas id="minimapCanvas" width="216" height="152"></canvas>
+        <span class="minimap-label">City Map</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/sfx.js"></script>
+  <script src="assets/js/city-data.js"></script>
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
